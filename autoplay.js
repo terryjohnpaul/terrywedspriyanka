@@ -50,6 +50,7 @@ function createStoryPlayback({ control, open, goTo, refreshNavigation, manualOnl
     render();
   });
 
+  render();
   return {
     get playing() { return playing; },
     update(nextChapter, nextPhase) {
@@ -60,13 +61,6 @@ function createStoryPlayback({ control, open, goTo, refreshNavigation, manualOnl
       schedule();
       render();
     },
-    pause() { setPlaying(false); },
-    restart() {
-      chapter = 0;
-      phase = "loading";
-      playing = !manualOnly && !reducedMotion.matches;
-      schedule();
-      render();
-    }
+    pause() { setPlaying(false); }
   };
 }
