@@ -8,7 +8,6 @@ try{navigator.audioSession&&(navigator.audioSession.type="playback")}catch(A){}c
     : "";
   return guestPath && !guestPath.includes(".") ? guestPath : hash.slice(1);
 };function L(A){const t=r("#toast");t.textContent=A,t.classList.add("show"),clearTimeout(L.h),L.h=setTimeout((()=>t.classList.remove("show")),2800)}async function x(A,t){try{await navigator.clipboard.writeText(A),L(t)}catch(e){const n=document.createElement("textarea");n.value=A,document.body.appendChild(n),n.select();let o=!1;try{o=document.execCommand("copy")}catch(A){}n.remove(),L(o?t:"Copy isn't available here. The link is "+A)}}function K(A){if(navigator.vibrate)try{navigator.vibrate(A)}catch(A){}}const J={x:0,y:0},O={mx:0,my:0,gx:0,gy:0,bx:null,by:null,gt:-1e9,tx:0,ty:0,ttx:0,tty:0,idle:1,lt:-1e9};addEventListener("pointermove",(A=>{"mouse"===A.pointerType&&(O.mx=A.clientX/D-.5,O.my=A.clientY/I-.5,O.lt=performance.now())}),{passive:!0}),addEventListener("deviceorientation",(A=>{if(null==A.gamma||null==A.beta)return;const t=screen.orientation&&screen.orientation.angle||0,e=90===t?A.beta:270===t?-A.beta:A.gamma,n=90===t?-A.gamma:270===t?A.gamma:A.beta,o=performance.now();(null===O.bx||o-O.gt>1500)&&(O.bx=e,O.by=n);const a=1-Math.exp(.35*-Math.min(.2,(o-O.gt)/1e3));O.gt=o,O.bx+=(e-O.bx)*a,O.by+=(n-O.by)*a,O.gx=w((e-O.bx)/22,-.5,.5),O.gy=w((n-O.by)/22,-.5,.5),Math.abs(O.gx)+Math.abs(O.gy)>.03&&(O.lt=o)}),{passive:!0});const F=window.__camk||[.17,.3];let y=!1;const T={io:A=>A<.5?4*A*A*A:1-Math.pow(-2*A+2,3)/2,o3:A=>1-Math.pow(1-A,3),o2:A=>1-(1-A)*(1-A),sine:A=>-(Math.cos(Math.PI*A)-1)/2,lin:A=>A},b=new Set;function H(A){const t={s:performance.now()+1e3*(A.delay||0),from:A.from,to:A.to,dur:Math.max(.001,A.dur),ease:A.ease||T.io,up:A.up,done:A.done};return b.add(t),{kill(){b.delete(t)}}}const soundtrack = r("#weddingMusic");
-const enableMusic = r("#enableMusic");
 const nativeSoundtrack = navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches;
 const normalMusicVolume = .55;
 const closingMusicLevel = .75;
@@ -52,23 +51,14 @@ return {enable:enableEffects,fadeSoundtrack,suspend(){A?.suspend().catch(()=>{})
 }();
 
 function startMusic() {
-  if (document.hidden || !soundtrack.paused) return;
-  soundtrack.play().catch(error => {
-    if (error.name !== "AbortError" && soundtrack.paused && !document.hidden) {
-      enableMusic.hidden = false;
-    }
-  });
+  if (!document.hidden && soundtrack.paused) soundtrack.play().catch(() => {});
 }
 
-soundtrack.addEventListener("playing", () => {
-  enableMusic.hidden = true;
-  N.enable();
-});
+soundtrack.addEventListener("playing", () => N.enable());
 soundtrack.addEventListener("pause", () => N.suspend());
 
-enableMusic.addEventListener("click", startMusic);
 function unlockMusic(event) {
-  if (!event.isTrusted || enableMusic.contains(event.target)) return;
+  if (!event.isTrusted) return;
   startMusic();
   N.enable();
 }
