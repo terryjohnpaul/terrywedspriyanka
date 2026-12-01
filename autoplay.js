@@ -1,6 +1,6 @@
 function createStoryPlayback({ control, open, goTo, refreshNavigation, manualOnly, onResume }) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const holds = [4000, 4500, 5500, 6000, 8000, 8000];
+  const holds = [4000, 4500, 5500, 6000, 8000, 8000, 5000];
   let playing = !manualOnly && !reducedMotion.matches;
   let chapter = 0;
   let phase = "loading";

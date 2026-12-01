@@ -223,6 +223,9 @@ function pn(allowMotionPermission=true){Ze||(Ze=!0,openingStarProgress=e?1:0,e||
 const rsvpStatus = r("#rsvpStatus");
 const rsvpSend = r("#rsvpSend");
 const rsvpContinue = r("#rsvpContinue");
+const rsvpPanel = r("#panel");
+rsvpPanel.addEventListener("pointerdown", () => storyPlayback?.pause(), { passive: true });
+rsvpPanel.addEventListener("focusin", () => storyPlayback?.pause());
 rsvpContinue.addEventListener("click", () => Pn(7));
 let simulateRsvpFailure = new URLSearchParams(location.search).get("rsvp-preview") === "retry";
 const rsvpEndpoint = document.querySelector('meta[name="rsvp-endpoint"]').content.trim();
@@ -236,6 +239,7 @@ function showRsvpStatus(message) {
 
 rsvpForm.addEventListener("submit", async event => {
   event.preventDefault();
+  storyPlayback?.pause();
   if (rsvpSend.disabled) return;
 
   const name = r("#rName").value.trim();
@@ -365,7 +369,8 @@ function syncStoryPlayback() {
   // Let the couple finish their entrance before starting the first-dance hold.
   const danceReady = Xe !== 4 || e || !lo || lo.lost || !vA[4] || vA[4].play >= OA.t0;
   const settled = _e && !Ve && !yn?.act && Math.abs(Go - Xe) < .01 && danceReady &&
-    (Xe !== 0 || r("#names").classList.contains("done"));
+    (Xe !== 0 || r("#names").classList.contains("done")) &&
+    (Xe !== 6 || (!tn && !rsvpSend.disabled && getComputedStyle(rsvpPanel).opacity === "1"));
   const phase = !Ze ? "entry" : settled ? "settled" : "transition";
   storyPlayback.update(Xe, phase);
 }
