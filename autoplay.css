@@ -33,3 +33,21 @@
   cursor: pointer;
 }
 .rsvp-continue:disabled { opacity: .5; cursor: default; }
+
+#enableMusic {
+  position: fixed;
+  bottom: calc(var(--bot) + 4px);
+  left: 50%;
+  z-index: 31;
+  min-height: 44px;
+  padding: 6px 16px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(251, 246, 236, .38);
+  border-radius: 999px;
+  color: var(--champ);
+  background: rgba(8, 8, 26, .8);
+  font: 15px Aeonik, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#enableMusic:not([hidden]) ~ #next { visibility: hidden; }
