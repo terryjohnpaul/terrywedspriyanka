@@ -25,7 +25,7 @@
   inset: -16px;
   background: #111827 url("./assets/reception-approved-background-london.webp") center 52% / cover no-repeat;
   transform: translate3d(var(--far-offset, 0px), 0, 0);
-  filter: blur(5px) brightness(.62) saturate(.82);
+  filter: blur(1.25px) brightness(.76) saturate(.9);
 }
 .reception-approved :is(.wall, .pavement) { display: none; }
 .reception-approved .photo {
