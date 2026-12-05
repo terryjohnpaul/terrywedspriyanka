@@ -23,28 +23,11 @@
 }
 .reception-approved .background {
   inset: -16px;
-  background: #7e7358;
+  background: #111827 url("./assets/reception-approved-background-london.webp") center 52% / cover no-repeat;
   transform: translate3d(var(--far-offset, 0px), 0, 0);
-  filter: blur(1.25px);
+  filter: blur(5px) brightness(.62) saturate(.82);
 }
-.reception-approved :is(.wall, .pavement) {
-  position: absolute;
-  inset-inline: 0;
-  background-image: url("./assets/reception-approved-background.webp");
-  background-repeat: no-repeat;
-}
-.reception-approved .wall {
-  top: 0;
-  bottom: calc(100% - var(--ground) - 16px);
-  background-position: center top;
-  background-size: 100% 112.36%;
-}
-.reception-approved .pavement {
-  top: calc(var(--ground) + 16px);
-  bottom: 0;
-  background-position: center bottom;
-  background-size: 100% 909.09%;
-}
+.reception-approved :is(.wall, .pavement) { display: none; }
 .reception-approved .photo {
   position: absolute;
   top: calc(var(--photo-top) + var(--photo-drop, 0px));
@@ -65,8 +48,8 @@
 .reception-approved .photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .reception-approved .shade {
   background:
-    linear-gradient(180deg, #111711af 0%, #11171177 9%, transparent 24%, transparent 65%, #16191173 78%, #181c15d9 100%),
-    linear-gradient(90deg, #141c134f, transparent 25%, transparent 78%, #141c133b);
+    linear-gradient(180deg, #101624b8 0%, #10162466 9%, transparent 24%, transparent 65%, #11182773 78%, #111827dc 100%),
+    linear-gradient(90deg, #1016243d, transparent 25%, transparent 78%, #10162438);
 }
 .ch-hall.reception-approved .fit {
   position: absolute;
@@ -142,8 +125,8 @@
   .ch-hall.reception-approved .v-head { top: 31%; }
   .ch-hall.reception-approved .v-info { top: 49%; bottom: auto; }
   .reception-approved .shade {
-    background: linear-gradient(90deg, #10150ee0, #11170f97 39%, transparent 62%, #11191044),
-      linear-gradient(180deg, #11171151, transparent 23%, transparent 68%, #181c159e);
+    background: linear-gradient(90deg, #101624d9, #10162488 39%, transparent 62%, #1016243a),
+      linear-gradient(180deg, #10162448, transparent 23%, transparent 68%, #111827a8);
   }
 }
 @media (prefers-reduced-motion: reduce) {
