@@ -156,3 +156,8 @@ html:not(.land):is(.no-gl,.no-art) .ch-hall .art {
   background-color: transparent;
   background-image: url("./assets/art-reception-parallax-couple.webp");
 }
+
+.v-time.ceremony-time {
+  font-size: clamp(26px, 8.6vw, 49px);
+  white-space: nowrap;
+}

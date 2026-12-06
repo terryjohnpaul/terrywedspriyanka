@@ -1,7 +1,7 @@
-#playback {
+#playback,
+#music {
   position: fixed;
   top: calc(var(--top) + 2px);
-  left: max(12px, env(safe-area-inset-left, 0px));
   z-index: 30;
   display: grid;
   place-items: center;
@@ -16,6 +16,19 @@
   backdrop-filter: blur(8px);
   cursor: pointer;
 }
+#playback { left: max(12px, env(safe-area-inset-left, 0px)); }
+#music {
+  right: 12px;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  z-index: 40;
+  color: #fff3d4;
+  background: rgba(8, 8, 26, .78);
+  border-color: rgba(251, 246, 236, .58);
+}
+#music svg { width: 17px; height: 17px; }
+#music[data-sound="on"] .speaker-off,
+#music[data-sound="off"] .speaker-on { display: none; }
+
 #playback svg { width: 18px; height: 18px; fill: currentColor; }
 #playback[hidden],
 #playback[data-playing="true"] .play-icon,

@@ -21,12 +21,7 @@
   transform-origin: 50% var(--ground);
   transform: translate3d(var(--camera-x, 0px), var(--camera-y, 0px), 0) scale(var(--camera-scale, 1));
 }
-.reception-approved .background {
-  inset: -16px;
-  background: #111827 url("./assets/reception-approved-background-london.webp") center 52% / cover no-repeat;
-  transform: translate3d(var(--far-offset, 0px), 0, 0);
-  filter: blur(1.25px) brightness(.76) saturate(.9);
-}
+.reception-approved .background { background: #191715; }
 .reception-approved :is(.wall, .pavement) { display: none; }
 .reception-approved .photo {
   position: absolute;
@@ -51,7 +46,7 @@
 .reception-approved .photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .reception-approved .shade {
   background:
-    linear-gradient(180deg, #101624b8 0%, #10162466 9%, transparent 24%, transparent 65%, #11182773 78%, #111827dc 100%),
+    linear-gradient(180deg, #101624b8 0%, #10162466 9%, transparent 24%, transparent 54%, #0003 65%, #0009 80%, #000c 92%, #000c 100%),
     linear-gradient(90deg, #1016243d, transparent 25%, transparent 78%, #10162438);
 }
 .ch-hall.reception-approved .fit {
@@ -77,7 +72,7 @@
 .ch-hall.reception-approved .v-info {
   bottom: max(6%, calc(var(--bot) + var(--scroll-cue-clearance)));
 }
-.ch-hall.reception-approved .v-place { font-size: clamp(23px, 6.4vw, 35px); line-height: 1.12; }
+.ch-hall.reception-approved .v-place { font-size: clamp(24px, 6.7vw, 37px); line-height: 1.12; }
 .ch-hall.reception-approved .reception-schedule {
   margin-top: .55em;
   font-size: clamp(16px, 4.65vw, 22px);
@@ -98,15 +93,24 @@
   .ch-hall.reception-approved .v-head { top: 4.5%; }
 }
 @media (orientation: portrait) {
-  .ch-hall.reception-approved {
-    --photo-top: max(7.7%, calc(env(safe-area-inset-top) + 51px));
-    --photo-drop: clamp(9px, 2.2vh, 19px);
-    --photo-bottom-space: max(210px, calc(var(--bot) + var(--scroll-cue-clearance) + 129px));
-    --photo-height: min(69%, calc(100% - var(--photo-top) - var(--photo-bottom-space)));
-    --photo-scale: 1.085;
+  .reception-approved .scene-art,
+  .reception-approved .photo,
+  .reception-approved .photo-motion {
+    transform: none;
   }
-  .reception-approved .scene-art {
-    transform: translate3d(calc(var(--camera-x, 0px) * .55), var(--camera-y, 0px), 0) scale(var(--camera-scale, 1));
+  .reception-approved .photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .reception-approved .photo-motion {
+    -webkit-mask: none;
+    mask: none;
+  }
+  .reception-approved .photo img {
+    object-fit: cover;
+    object-position: center 38%;
   }
   .ch-hall.reception-approved .v-head {
     top: max(3.1%, calc(env(safe-area-inset-top) + 8px));
