@@ -161,9 +161,11 @@ html:not(.land):is(.no-gl,.no-art) .ch-hall .art {
   display: inline-flex;
   align-items: baseline;
   gap: clamp(6px, 2vw, 12px);
-  font-size: clamp(29px, 9.3vw, 54px);
+  font-size: clamp(30px, 9.6vw, 56px);
   white-space: nowrap;
-  text-shadow: 0 2px 8px #000b;
+  color: #fffaf0;
+  -webkit-text-stroke: .031em currentColor;
+  text-shadow: 0 2px 5px #000e, 0 3px 12px #000b;
 }
 
 .v-time.ceremony-time i {
@@ -180,4 +182,10 @@ html:not(.land):is(.no-gl,.no-art) .ch-hall .art {
 .ch-church .v-town {
   margin-top: .25em;
   font-size: clamp(20px, 5.3vw, 25px);
+}
+
+@media (orientation: portrait) {
+  .ch-church .v-info {
+    top: clamp(4px, 1vh, 9px);
+  }
 }
