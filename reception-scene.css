@@ -46,7 +46,7 @@
 .reception-approved .photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .reception-approved .shade {
   background:
-    linear-gradient(180deg, #101624b8 0%, #10162466 9%, transparent 24%, transparent 54%, #0003 65%, #0009 80%, #000c 92%, #000c 100%),
+    linear-gradient(180deg, #101624b8 0%, #10162466 9%, transparent 24%, transparent 48%, #0005 61%, #000c 76%, #000e 92%, #000e 100%),
     linear-gradient(90deg, #1016243d, transparent 25%, transparent 78%, #10162438);
 }
 .ch-hall.reception-approved .fit {
@@ -71,13 +71,19 @@
 .ch-hall.reception-approved .v-title { font-size: clamp(30px, 8.35vw, 54px); line-height: 1.08; }
 .ch-hall.reception-approved .v-info {
   bottom: max(6%, calc(var(--bot) + var(--scroll-cue-clearance)));
+  text-shadow: 0 1px 3px #000, 0 2px 12px #000c;
 }
-.ch-hall.reception-approved .v-place { font-size: clamp(24px, 6.7vw, 37px); line-height: 1.12; }
+.ch-hall.reception-approved .v-place {
+  font-size: clamp(28px, 7.8vw, 43px);
+  line-height: 1.12;
+  -webkit-text-stroke: .012em currentColor;
+}
 .ch-hall.reception-approved .reception-schedule {
   margin-top: .55em;
-  font-size: clamp(16px, 4.65vw, 22px);
+  font-size: clamp(20px, 5.6vw, 27px);
+  -webkit-text-stroke: .012em currentColor;
   line-height: 1.15;
-  color: #efe5d1;
+  color: #fff5e3;
 }
 .ch-hall.reception-approved .v-info .pill {
   pointer-events: auto;

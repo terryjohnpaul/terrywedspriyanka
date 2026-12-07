@@ -1,7 +1,6 @@
 function createStoryPlayback({ control, open, goTo, refreshNavigation, manualOnly, onResume }) {
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const holds = [4000, 4500, 5500, 6000, 8000, 8000, 5000];
-  let playing = !manualOnly && !reducedMotion.matches;
+  let playing = !manualOnly;
   let chapter = 0;
   let phase = "loading";
   let timer = null;
@@ -25,7 +24,7 @@ function createStoryPlayback({ control, open, goTo, refreshNavigation, manualOnl
   }
 
   function render() {
-    control.hidden = manualOnly || reducedMotion.matches || chapter >= holds.length;
+    control.hidden = manualOnly || chapter >= holds.length;
     const label = playing ? "Pause auto-play" : "Play invitation";
     control.dataset.playing = String(playing);
     control.setAttribute("aria-label", label);
@@ -45,10 +44,6 @@ function createStoryPlayback({ control, open, goTo, refreshNavigation, manualOnl
     setPlaying(!playing);
   });
   document.addEventListener("visibilitychange", schedule);
-  reducedMotion.addEventListener("change", event => {
-    if (event.matches) setPlaying(false);
-    render();
-  });
 
   render();
   return {

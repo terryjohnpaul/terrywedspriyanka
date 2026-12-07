@@ -86,7 +86,7 @@
   max-width: min(100%, 32rem);
   font-family: "CS Belgita", var(--serif);
   font-style: normal;
-  font-size: clamp(17px, 4.9vw, 27px);
+  font-size: clamp(19px, 5.4vw, 30px);
   line-height: 1.42;
 }
 .ring-note span { display: block; }
@@ -158,11 +158,26 @@ html:not(.land):is(.no-gl,.no-art) .ch-hall .art {
 }
 
 .v-time.ceremony-time {
-  font-size: clamp(30px, 10vw, 54px);
+  display: inline-flex;
+  align-items: baseline;
+  gap: clamp(6px, 2vw, 12px);
+  font-size: clamp(29px, 9.3vw, 54px);
   white-space: nowrap;
   text-shadow: 0 2px 8px #000b;
 }
 
 .v-time.ceremony-time i {
+  margin-left: 0;
   font-size: .6em;
+}
+
+.ch-church .v-place {
+  max-width: 100%;
+  font-size: clamp(24px, 6.4vw, 31px);
+  line-height: 1.2;
+}
+
+.ch-church .v-town {
+  margin-top: .25em;
+  font-size: clamp(20px, 5.3vw, 25px);
 }
