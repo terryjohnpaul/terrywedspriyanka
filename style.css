@@ -175,13 +175,16 @@ html:not(.land):is(.no-gl,.no-art) .ch-hall .art {
 
 .ch-church .v-place {
   max-width: 100%;
-  font-size: clamp(24px, 6.4vw, 31px);
+  font-family: Aeonik, system-ui, sans-serif;
+  font-size: clamp(25px, 6.65vw, 33px);
   line-height: 1.2;
+  -webkit-text-stroke: .012em currentColor;
 }
 
 .ch-church .v-town {
   margin-top: .25em;
-  font-size: clamp(20px, 5.3vw, 25px);
+  font-size: clamp(15px, 4.2vw, 19px);
+  color: rgb(212 203 226 / 82%);
 }
 
 @media (orientation: portrait) {
