@@ -158,6 +158,11 @@ html:not(.land):is(.no-gl,.no-art) .ch-hall .art {
 }
 
 .v-time.ceremony-time {
-  font-size: clamp(26px, 8.6vw, 49px);
+  font-size: clamp(30px, 10vw, 54px);
   white-space: nowrap;
+  text-shadow: 0 2px 8px #000b;
+}
+
+.v-time.ceremony-time i {
+  font-size: .6em;
 }
